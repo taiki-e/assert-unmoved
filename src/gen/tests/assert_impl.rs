@@ -4,23 +4,17 @@
 // It is not intended for manual editing.
 
 #![cfg_attr(rustfmt, rustfmt::skip)]
-test_helper::assert_value!(
+#[allow(unused_imports)]
+use test_helper::{
+    assert_value, marker::{NotRefUnwindSafe, NotSend, NotSync, NotUnpin, NotUnwindSafe},
+};
+assert_value!(
     crate ::assert_unmoved::AssertUnmoved < () > : Send & Sync & ! Unpin & UnwindSafe &
     RefUnwindSafe
 );
-test_helper::assert_value!(
-    crate ::assert_unmoved::AssertUnmoved < test_helper::marker::NotSend > : ! Send &
-    Sync
-);
-test_helper::assert_value!(
-    crate ::assert_unmoved::AssertUnmoved < test_helper::marker::NotSync > : ! Sync &
-    Send
-);
-test_helper::assert_value!(
-    crate ::assert_unmoved::AssertUnmoved < test_helper::marker::NotUnwindSafe > : !
-    UnwindSafe
-);
-test_helper::assert_value!(
-    crate ::assert_unmoved::AssertUnmoved < test_helper::marker::NotRefUnwindSafe > : !
-    RefUnwindSafe
+assert_value!(crate ::assert_unmoved::AssertUnmoved < NotSend > : ! Send & Sync);
+assert_value!(crate ::assert_unmoved::AssertUnmoved < NotSync > : ! Sync & Send);
+assert_value!(crate ::assert_unmoved::AssertUnmoved < NotUnwindSafe > : ! UnwindSafe);
+assert_value!(
+    crate ::assert_unmoved::AssertUnmoved < NotRefUnwindSafe > : ! RefUnwindSafe
 );
