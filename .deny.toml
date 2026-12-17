@@ -4,7 +4,6 @@ unused-ignored-advisory = "deny"
 yanked = "deny"
 unmaintained = "none"
 unsound = "all"
-git-fetch-with-cli = true
 ignore = [
     "RUSTSEC-2021-0124", # tokio 0.2/0.3 (optional deps)
     "RUSTSEC-2023-0005", # tokio 0.2/0.3 (optional deps)
