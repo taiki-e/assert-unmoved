@@ -23,19 +23,7 @@ build.include-dependencies = true
 build.include-workspace = false # covered by tools/tidy.sh
 build.include-archives = true
 build.allow-build-scripts = [
-    { name = "backtrace" }, # via tokio
-    { name = "io-uring" }, # via tokio
-    { name = "libc" }, # via tokio
-    { name = "object" }, # via backtrace via tokio
     { name = "tokio" }, # 0.3 only
-    { name = "windows_aarch64_gnullvm" }, # via backtrace via tokio
-    { name = "windows_aarch64_msvc" }, # via backtrace via tokio
-    { name = "windows_i686_gnu" }, # via backtrace via tokio
-    { name = "windows_i686_gnullvm" }, # via backtrace via tokio
-    { name = "windows_i686_msvc" }, # via backtrace via tokio
-    { name = "windows_x86_64_gnu" }, # via backtrace via tokio
-    { name = "windows_x86_64_gnullvm" }, # via backtrace via tokio
-    { name = "windows_x86_64_msvc" }, # via backtrace via tokio
 ]
 build.bypass = [
 ]
