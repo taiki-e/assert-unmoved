@@ -71,7 +71,6 @@ fn misuse_get_mut() {
 }
 
 pub mod assert_impl {
-    use static_assertions::assert_impl_all as assert_impl;
     #[cfg(feature = "tokio1")]
     use tokio1_crate as tokio1;
     #[cfg(feature = "tokio02")]
@@ -80,6 +79,15 @@ pub mod assert_impl {
     use tokio03_crate as tokio03;
 
     use crate::*;
+
+    macro_rules! assert_impl {
+        ($ty:ty: $trait:path) => {
+            const _: fn() = || {
+                fn assert_impl<T: $trait>() {}
+                assert_impl::<$ty>();
+            };
+        };
+    }
 
     assert_impl!(AssertUnmoved<Pin<Box<dyn Future<Output = ()>>>>: Future<Output = ()>);
 
